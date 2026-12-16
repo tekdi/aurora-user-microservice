@@ -29,14 +29,14 @@ Reads are cached through `CacheService.getOrLoad` / `bulkGetOrLoad`. Error respo
 | `GET /formFields` | `fields:global` | `formFields:{context}:{contextType}` | 1 h | `fieldsdef` |
 | Bulk user custom fields (`getBulkCustomFieldDetails`, table `Users`) | `ufields:{userId}` | `data` | 1 h | `fieldsdef` |
 | Bulk cohort custom fields (table `Cohort`) | `cfields:{cohortId}` | `data` | 1 h | `fieldsdef` |
-| `filterUserUsingCustomFieldsOptimized` (user search, cohort search, navapatham cron) | `userfilter` | `{context}:{sha256(filters)}` | 5 min | none |
+| `filterUserUsingCustomFieldsOptimized` (user search, cohort search) | `userfilter` | `{context}:{sha256(filters)}` | 5 min | none |
 
 `ufields`/`cfields` are loaded with one bulk read (two Redis round trips for N ids); only ids that miss hit the database. Empty/null results (for example a `null` from the user filter) are not cached.
 
 **Invalidation**
 - Field definition writes (`create`, `update/:fieldId`, `options/delete/:fieldName`) call `invalidateFieldDefinitionCaches`, which bumps `fieldsdef` (global epoch that stales every dependent read across all tenants: ufields, cfields, cohort, cohortmember, fields, form), `fields:global`, `form:global`, and `fields:{tenantId}` / `form:{tenantId}` when the field has a tenant.
 - Field value writes (`values/create`, `values/delete`) bump `ufields:{itemId}`, `cfields:{itemId}`, `userfilter`, and `userlist:{tenantId}` for every tenant the item maps to (looked up from `UserTenantMapping`; the lookup never throws, a failure only loses the `userlist` bump, bounded by its TTL).
-- Other modules (user update, SSO, user-tenant mapping) bump `ufields:{userId}` and `userfilter` when they change field values.
+- Other modules (user update, user-tenant mapping) bump `ufields:{userId}` and `userfilter` when they change field values.
 
 ## API Endpoints
 

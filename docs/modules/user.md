@@ -609,7 +609,6 @@ Example: `{"filters":{"search":" ram "},"limit":10,"offset":0,"sort":["username"
    - Resolve the target as the **authenticated caller** (`request.user.username`); the `userName` body value is ignored, so this endpoint changes the caller's own password only
    - Get Keycloak admin token
    - Reset password in Keycloak (`resetKeycloakPassword`); status 204 means success
-   - On success, enable the `password_auth_enabled` Keycloak attribute if it was disabled (for SSO users; failure here is logged and ignored)
    - Set `temporaryPassword = false` if it was true
 4. Return formatted response
 

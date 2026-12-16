@@ -221,8 +221,8 @@ Notes:
   `fields:global`. Only `/fields/search` is per-tenant. Definition writes bump
   both `fields:global` and `fields:{tenantId}`, so this stays correct, but do
   not assume a tenant-shaped key here.
-- `userfilter` is one cache with **three call sites** — `fields.service`,
-  `cohort.service`, `cron.service`.
+- `userfilter` is one cache with **two call sites** — `fields.service` and
+  `cohort.service`.
 - `getBulkCustomFieldDetails` is the only `bulkGetOrLoad` in the codebase. It
   picks the namespace prefix from `tableName`: `Users` → `ufields`, `Cohort` →
   `cfields`. Any other table is not cached.
@@ -354,10 +354,7 @@ grepping for event publishes.
 | `DELETE /rbac/roles/:roleId` cascade | `user:{each}`, `userroles:{each}`, `userlist:{role's tenant}` — the cascade deletes all `UserRoleMapping` rows for the role |
 | `POST /assign-tenant` with customField | `user:{id}`, `ufields:{id}`, `userfilter` |
 | `PATCH /user-tenant` status update | `user:{id}`, `usertenant:{id}`, `userlist:{t}` |
-| SSO create user | `ufields:{id}`, `userfilter` |
-| SSO update user | `user:{id}`, `ufields:{id}`, `userfilter` |
 | cron tenant-status | `user:{id}`, `usertenant:{id}`, `userlist:{t}`, `cohortmember:{t}` |
-| cron pragyanpath | `user:{id}`, `usertenant:{id}`, `userroles:{id}`, `userlist:{t}` |
 
 ---
 

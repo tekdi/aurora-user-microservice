@@ -37,15 +37,15 @@ The ID property name differs by entity: `userId`, `cohortId`, `cohortMembershipI
 
 | eventType | Helper | Published from |
 |---|---|---|
-| `USER_CREATED` | `publishUserEvent('created')` | `user.service` create, `sso.service` new user |
+| `USER_CREATED` | `publishUserEvent('created')` | `user.service` create |
 | `USER_UPDATED` | `publishUserEvent('updated')` | `user.service` update, `cohortMembers.service` bulk member update, `sso.service` existing user |
 | `USER_DELETED` | `publishUserEvent('deleted')` | `user.service` delete (data: `{ userId, deletedAt }`) |
 | `USER_LOGIN` | `publishUserEvent('login')` | `auth.service` `GET /auth` (data: `{ userId, lastLogin }`) |
-| `USER_TENANT_MAPPING` | `publishUserTenantEvent('created')` | `userTenantMapping.service`, `cron.service` (Pragyan path) |
-| `USER_TENANT_STATUS_UPDATE` | `publishUserTenantEvent('updated_status')` | `userTenantMapping.service`, `cron.service` |
+| `USER_TENANT_MAPPING` | `publishUserTenantEvent('created')` | `userTenantMapping.service` |
+| `USER_TENANT_STATUS_UPDATE` | `publishUserTenantEvent('updated_status')` | `userTenantMapping.service` |
 | `USER_TENANT_DELETED` | `publishUserTenantEvent('deleted')` | defined; no caller found |
 | `COHORT_CREATED` / `COHORT_UPDATED` / `COHORT_DELETED` | `publishCohortEvent` | `cohort.service` create / update / delete |
-| `COHORT_MEMBER_CREATED` | `publishCohortMemberEvent('created')` | `cohortMembers.service` create, `cron.service` auto-assign |
+| `COHORT_MEMBER_CREATED` | `publishCohortMemberEvent('created')` | `cohortMembers.service` create |
 | `COHORT_MEMBER_UPDATED` / `COHORT_MEMBER_DELETED` | `publishCohortMemberEvent` | `cohortMembers.service` update/delete, `cohort.service` (members of an updated cohort) |
 | `COHORT_ACADEMIC_YEAR_CREATED` | `publishCohortAcademicYearEvent('created')` | `cohortAcademicYear.service` insert |
 | `COHORT_ACADEMIC_YEAR_UPDATED` / `_DELETED` | same helper | defined; no caller found |

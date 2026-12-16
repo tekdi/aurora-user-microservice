@@ -1735,7 +1735,7 @@ export class CohortService {
           villageName: null
         };
 
-        // Extract SDBV from custom fields (same pattern as used in cron.service.ts)
+        // Extract SDBV from custom fields
         for (const field of customFields) {
           const fieldLabel = field.label?.toLowerCase();
           const fieldName = field.name?.toLowerCase();
