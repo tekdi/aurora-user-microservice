@@ -29,10 +29,8 @@ import { PermissionMiddleware } from "./middleware/permission.middleware";
 import { RolePermissionModule } from "./permissionRbac/rolePermissionMapping/role-permission.module";
 import { LocationModule } from "./location/location.module";
 import { KafkaModule } from "./kafka/kafka.module";
-import { SsoModule } from "./sso/sso.module";
 import kafkaConfig from "./kafka/kafka.config";
 import { HealthController } from "./health.controller";
-import { CronModule } from "./cron/cron.module";
 import { CacheModule } from "./cache/cache.module";
 import { RequestContextMiddleware } from "./common/middleware/request-context.middleware";
 
@@ -66,8 +64,6 @@ import { RequestContextMiddleware } from "./common/middleware/request-context.mi
     RolePermissionModule,
     LocationModule,
     KafkaModule,
-    SsoModule,
-    CronModule,
     CacheModule,
   ],
   controllers: [AppController, HealthController],

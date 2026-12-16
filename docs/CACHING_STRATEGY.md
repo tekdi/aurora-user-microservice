@@ -172,7 +172,6 @@ With versioned keys the race is harmless: the read fetched version `v12` *before
 | `POST /create` (`user.service.ts` ~1916, publishes `USER_CREATED`) | `userlist:{t}` (+ `ufields:{id}` if custom fields written at create) |
 | `PATCH /update/:userid` (~1476, `USER_UPDATED`) — updates Users **and** FieldValues | `user:{id}`, `ufields:{id}`, `userlist:{t}`, `userfilter` |
 | `DELETE /delete/:userId` (~2861, `USER_DELETED`) | `user:{id}`, `ufields:{id}`, `userlist:{t}`, `userfilter` |
-| SSO authenticate creating/updating users (`sso.service.ts:376/378/636`) | same as create/update |
 | `cohortMembers.service.ts:1193` user-affecting publish | `user:{id}`, `userlist:{t}` |
 | `POST /fields/values/create`, `DELETE /fields/values/delete` targeting a Users item | `ufields:{itemId}`, `userfilter`, `userlist:{t}` |
 | Role assign / delete / bulkUpdate (`UserRolesMapping`) | `user:{id}` (core row exposes role), `userroles:{t}:{id}`, `userlist:{t}` |
@@ -204,7 +203,7 @@ Field **values** are covered per-owner above (`ufields:{userId}`, `cfields:{coho
 | `POST /cohortmember/list` | A | `cohortmember:{t}` + body hash | 3 min | `fieldsdef`, `userlist:{t}` |
 | Member user-detail hydration | reuses **`ufields:{userId}`** | — | — | shared with user module — cross-module hit-rate win |
 
-**Invalidation:** member create / update / delete / bulkCreate (`cohortMembers.service.ts:585/792/853/1351`) and cron `assign-students` (`cron.service.ts:321`) → bump `cohortmember:{t}`; membership changes also bump `cohort:{t}`? No — `mycohorts` declares `dependsOn: cohortmember:{t}` instead (rule 1.3.3).
+**Invalidation:** member create / update / delete / bulkCreate (`cohortMembers.service.ts:585/792/853/1351`) → bump `cohortmember:{t}`; membership changes also bump `cohort:{t}`? No — `mycohorts` declares `dependsOn: cohortmember:{t}` instead (rule 1.3.3).
 
 ### 2.1.5 Secondary modules (Phase 2)
 
