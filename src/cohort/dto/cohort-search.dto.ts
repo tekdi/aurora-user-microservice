@@ -32,7 +32,7 @@ export class filtersProperty {
       { type: 'array', items: { type: 'string' } }
     ],
     description: "Cohort Id - accepts both string or array of UUIDs",
-    example: "a4bbca12-35ca-405d-84f5-8622986fdfd2",
+    example: "123e4567-e89b-12d3-a456-426614174000",
   })
   @Expose()
   @IsOptional()
