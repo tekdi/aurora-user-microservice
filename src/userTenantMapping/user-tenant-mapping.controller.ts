@@ -80,7 +80,7 @@ export class AssignTenantController {
     type: String,
     format: "uuid",
     description: "User ID (UUID format) - Required",
-    example: "13946cb5-daee-410e-9174-25f73357f8cb"
+    example: "123e4567-e89b-12d3-a456-426614174000"
   })
   @ApiOkResponse({ description: API_RESPONSES.USER_TENANT_MAPPINGS_RETRIEVED })
   @ApiNotFoundResponse({ description: "No mappings found" })
@@ -107,14 +107,14 @@ export class AssignTenantController {
     required: true,
     type: String,
     description: "User ID (UUID format) - Required",
-    example: "13946cb5-daee-410e-9174-25f73357f8cb"
+    example: "123e4567-e89b-12d3-a456-426614174000"
   })
   @ApiQuery({
     name: "tenantId",
     required: true,
     type: String,
     description: "Tenant ID (UUID format) - Required",
-    example: "914ca990-9b45-4385-a06b-05054f35d0b9"
+    example: "123e4567-e89b-12d3-a456-426614174000"
   })
   @ApiOkResponse({
     description: API_RESPONSES.USER_TENANT_MAPPING_STATUS_UPDATED,

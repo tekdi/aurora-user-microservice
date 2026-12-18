@@ -21,7 +21,7 @@ spec:
       containers:
       - image: ${ECR_REPOSITORY}:${IMAGE_TAG}
         imagePullPolicy: "Always"
-        name: backend-pratham
+        name: aurora-user-service
         ports:
         - containerPort: 3000
         envFrom:

@@ -9,7 +9,7 @@ export class DistrictUserCountDto {
 
   @ApiProperty({
     description: "Tenant UUID",
-    example: "ef99949b-7f3a-4a5f-806a-e67e683e38f3",
+    example: "123e4567-e89b-12d3-a456-426614174000",
   })
   @IsUUID()
   tenantId: string;
